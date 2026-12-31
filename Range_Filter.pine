@@ -43,7 +43,9 @@ rng_filt(h, l, rng_, n, type, smooth, sn, av_rf, av_n)=>
             array.set(rfilt, 0, h - r)
         if l + r < array.get(rfilt, 1)
             array.set(rfilt, 0, l + r)
-    if type=="Type 2"
+    if type=="Type 2" and r > 0
+        // Guard: a zero or na range (first bars, flat market, some scales)
+        // would divide by zero below; hold the previous filter value instead.
         if h >= array.get(rfilt, 1) + r
             array.set(rfilt, 0, array.get(rfilt, 1) + floor(abs(h - array.get(rfilt, 1))/r)*r)
         if l <= array.get(rfilt, 1) - r
