@@ -62,6 +62,7 @@ The script is written in Pine Script v4 (`//@version=4`), so TradingView may sho
 - The filter is **lagging by design**: it only moves after price has already moved by the chosen range, so it confirms movement rather than predicting it.
 - In sideways, choppy markets the filter can flip direction repeatedly (whipsaw). A larger range reduces flips but adds more lag; there is no setting that removes this trade-off.
 - The script defines **no alert conditions** and places no orders; it only draws on the chart.
+- If the calculated range is zero or not yet available (for example on the first bars, or with a scale that produces 0 on a flat market), the Type 2 filter holds its previous value instead of dividing by the range.
 - Results depend heavily on the chosen scale, size, symbol, and timeframe. Nothing here has been backtested as a strategy, and past chart behavior does not predict future results.
 
 ## Risk disclaimer
