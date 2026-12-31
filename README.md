@@ -74,7 +74,7 @@ Bug reports, Pine version updates, and documentation improvements are welcome â€
 
 ## License
 
-No license file is included in this repository yet, so default copyright applies. If you would like to reuse this code, please open an issue to ask.
+MIT â€” see [LICENSE](LICENSE).
 
 ---
 
